@@ -1,5 +1,6 @@
 import cv2
 from ultralytics import YOLO  # Import YOLOv8
+import sys
 
 # Load YOLOv8 model
 model = YOLO('triple riding.pt')  # 'yolov8s.pt' is the small version; replace with other versions if needed
@@ -77,5 +78,8 @@ def detect_triple_riding(video_path):
 
 
 # Input video path
-video_path = r"C:\Users\Admin\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\triple riding.mp4"
+if len(sys.argv) > 1:
+    video_path = sys.argv[1]
+else:
+    video_path = r"c:\5G Project\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\triple riding.mp4"
 detect_triple_riding(video_path)

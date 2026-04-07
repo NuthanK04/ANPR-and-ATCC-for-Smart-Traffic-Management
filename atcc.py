@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 import os
+import sys
 
 # Function to simulate a traffic light on the frame at a responsive position
 def simulate_traffic_light(frame, light_state, position):
@@ -172,10 +173,8 @@ def process_atcc_videos(video_input, model):
 #main execution
 if __name__ == "__main__":
     model = YOLO("atcc.pt")
-    # Single video:
-    video_input = r"c:\5G Project\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\atcc sample.mp4"
-
-
-    #Folder of videos:
-    #video_input =r"C:\Users\cheta\Desktop\4"
+    if len(sys.argv) > 1:
+        video_input = sys.argv[1]
+    else:
+        video_input = r"c:\5G Project\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\atcc sample.mp4"
     process_atcc_videos(video_input, model)

@@ -1,6 +1,7 @@
 import os
 from ultralytics import YOLO
 import cv2
+import sys
 
 def main_fun(video_path):
     # Mapping class IDs to labels 
@@ -56,6 +57,9 @@ def main_fun(video_path):
 
 # calling the main function
 if __name__ == "__main__":
-   video_path = r"C:\Users\Admin\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\helmet detection.mp4"
-   main_fun(video_path)
+    if len(sys.argv) > 1:
+        video_path = sys.argv[1]
+    else:
+        video_path = r"c:\5G Project\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\helmet detection.mp4"
+    main_fun(video_path)
 

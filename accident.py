@@ -5,6 +5,7 @@ from pathlib import Path
 from datetime import datetime
 from ultralytics import YOLO
 import os
+import sys
 
 
 class AccidentDetection:
@@ -106,7 +107,11 @@ class AccidentDetection:
 
 
 if __name__ == "__main__":
-    AccidentDetection.detect_accident([
-        r"C:\Users\Admin\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\accident.mp4",
-        r"C:\Users\Admin\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\triple riding 2.mp4"
-    ])
+    if len(sys.argv) > 1:
+        video_paths = sys.argv[1:]
+    else:
+        video_paths = [
+            r"c:\5G Project\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\accident.mp4",
+            r"c:\5G Project\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\triple riding 2.mp4"
+        ]
+    AccidentDetection.detect_accident(video_paths)
