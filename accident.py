@@ -96,7 +96,7 @@ class AccidentDetection:
         """Static method to initialize and run accident detection."""
 
         # Automatically find model path in current directory
-        MODEL_PATH = os.path.join(os.getcwd(), "accident_best.pt")
+        MODEL_PATH = "yolov8n.pt"  # Use default YOLOv8 nano model for demonstration
         CONFIDENCE_THRESHOLD = 0.4
 
         try:

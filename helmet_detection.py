@@ -13,7 +13,7 @@ def main_fun(video_path):
     }
 
     # Load YOLO model
-    model_path = r"C:\Users\Admin\ANPR-and-ATCC-for-Smart-Traffic-Management\helmet.pt"
+    model_path = r"helmet.pt"
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"YOLO model not found: {model_path}")
     model = YOLO(model_path)
