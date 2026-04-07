@@ -173,7 +173,7 @@ def process_atcc_videos(video_input, model):
 if __name__ == "__main__":
     model = YOLO("atcc.pt")
     # Single video:
-    video_input = r"C:\Users\Admin\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\atcc sample.mp4"
+    video_input = r"c:\5G Project\ANPR-and-ATCC-for-Smart-Traffic-Management\sample detection videos\atcc sample.mp4"
 
 
     #Folder of videos:
